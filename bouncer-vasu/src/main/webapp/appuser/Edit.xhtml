@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <h:head>
+        <title>#{bundle.AppUserEditTitle}</title>
+    </h:head>
+
+    <h:body>
+        <h1>#{bundle.AppUserEditTitle}</h1>
+
+        <h:form id="appUserEditForm">
+            <h:messages id="messages" />
+
+            <h:panelGrid columns="2">
+
+                <h:outputLabel value="#{bundle.AppUserId}" />
+                <h:outputText id="id" value="#{appUserController.current.id}" />
+
+                <h:outputLabel for="userid" value="#{bundle.AppUserUserid}" />
+                <h:inputText id="userid"
+                             value="#{appUserController.current.userid}"
+                             required="true" />
+
+                <h:outputLabel for="password" value="#{bundle.AppUserNewPassword}" />
+                <h:inputSecret id="password"
+                               value="#{appUserController.current.password}" />
+
+                <h:outputLabel for="groupname" value="#{bundle.AppUserGroup}" />
+                <h:selectOneMenu id="groupname"
+                                 value="#{appUserController.current.groupname}">
+                    <f:selectItems value="#{appUserController.groups}" />
+                </h:selectOneMenu>
+
+            </h:panelGrid>
+
+            <h:commandButton id="save"
+                             value="#{bundle.Save}"
+                             action="#{appUserController.update}" />
+
+            <h:commandButton id="cancel"
+                             value="#{bundle.Cancel}"
+                             action="List?faces-redirect=true"
+                             immediate="true" />
+        </h:form>
+    </h:body>
+
+</html>
