@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+
+    <h:head>
+        <title>#{bundle.AppUserViewTitle}</title>
+    </h:head>
+
+    <h:body>
+        <h1>#{bundle.AppUserViewTitle}</h1>
+
+        <h:form id="appUserViewForm">
+            <h:panelGrid columns="2">
+
+                <h:outputText value="#{bundle.AppUserId}" />
+                <h:outputText id="id" value="#{appUserController.current.id}" />
+
+                <h:outputText value="#{bundle.AppUserUserid}" />
+                <h:outputText id="userid" value="#{appUserController.current.userid}" />
+
+                <h:outputText value="#{bundle.AppUserGroup}" />
+                <h:outputText id="groupname" value="#{appUserController.current.groupname}" />
+
+                <h:outputText value="#{bundle.AppUserPasswordSet}" />
+                <h:outputText id="passwordSet" value="#{appUserController.current.passwordSet ? bundle.Yes : bundle.No}" />
+
+            </h:panelGrid>
+
+            <h:commandButton id="back"
+                             value="#{bundle.BackToList}"
+                             action="List?faces-redirect=true" />
+        </h:form>
+    </h:body>
+
+</html>

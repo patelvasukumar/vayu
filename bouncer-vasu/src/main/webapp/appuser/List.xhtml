@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+    <h:head>
+        <title>#{bundle.AppUserListTitle}</title>
+    </h:head>
+
+    <h:body>
+        <h1>#{bundle.AppUserListTitle}</h1>
+        <p><h:link outcome="/index" value="#{bundle.Home}" /></p>
+
+        <h:form id="appUserListForm">
+            <h:messages id="messages" />
+
+            <h:commandButton id="createUser"
+                             value="#{bundle.AppUserCreateButton}"
+                             action="#{appUserController.prepareCreate}" />
+
+            <h:dataTable id="users"
+                         value="#{appUserController.items}"
+                         var="item"
+                         border="1">
+
+                <h:column>
+                    <f:facet name="header">#{bundle.AppUserId}</f:facet>
+                    #{item.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">#{bundle.AppUserUserid}</f:facet>
+                    #{item.userid}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">#{bundle.AppUserGroup}</f:facet>
+                    #{item.groupname}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">#{bundle.AppUserPasswordSet}</f:facet>
+                    #{item.passwordSet ? bundle.Yes : bundle.No}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">#{bundle.Actions}</f:facet>
+                    <h:commandButton value="#{bundle.View}" action="#{appUserController.prepareView(item)}" />
+                    <h:commandButton value="#{bundle.Edit}" action="#{appUserController.prepareEdit(item)}" />
+                    <h:commandButton value="#{bundle.Delete}" action="#{appUserController.delete(item)}" />
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+    </h:body>
+
+</html>
