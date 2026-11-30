@@ -1,6 +1,7 @@
 package cst8218.pate1541.bouncergame.rest;
 import cst8218.pate1541.bouncergame.business.BouncerFacade;
 import cst8218.pate1541.bouncergame.entity.Bouncer;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 import jakarta.ws.rs.GET;
@@ -19,6 +20,7 @@ import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.core.Response.Status;
 
+@RolesAllowed({"APIGroup", "AdmGroup"})
 @Stateless
 @Path("bouncers")
 public class BouncerFacadeREST {
