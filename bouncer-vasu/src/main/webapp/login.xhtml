@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+
+    <h:head>
+        <title>#{bundle.LoginTitle}</title>
+    </h:head>
+
+    <h:body>
+        <h1>#{bundle.LoginTitle}</h1>
+
+        <form id="loginForm" method="post" action="#{request.contextPath}/j_security_check">
+            <p>
+                <label for="username">#{bundle.LoginUsername}</label>
+                <input id="username" name="j_username" type="text" />
+            </p>
+            <p>
+                <label for="password">#{bundle.LoginPassword}</label>
+                <input id="password" name="j_password" type="password" />
+            </p>
+            <button id="loginButton" type="submit">#{bundle.LoginButton}</button>
+        </form>
+
+        <p><h:link outcome="/index" value="#{bundle.Home}" /></p>
+    </h:body>
+
+</html>
