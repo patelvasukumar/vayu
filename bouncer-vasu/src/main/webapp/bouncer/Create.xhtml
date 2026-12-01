@@ -1,49 +1,70 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      lang="#{localeBean.language}">
 
-    <h:head>
-        <title>Create Bouncer</title>
-    </h:head>
+    <f:view locale="#{localeBean.locale}">
 
-    <h:body>
+        <h:head>
+            <title>#{bundle.CreateBouncerTitle}</title>
+        </h:head>
 
-        <h1>Create Bouncer</h1>
-        <p><h:link outcome="/index" value="#{bundle.Home}" /></p>
+        <h:body>
 
-        <h:form id="bouncerCreateForm">
-            <h:messages />
+            <h1>#{bundle.CreateBouncerTitle}</h1>
+            <p><h:link outcome="/index" value="#{bundle.Home}" /></p>
 
-            <h:panelGrid columns="2">
+            <h:form id="bouncerCreateForm">
+                <h:messages id="messages" />
 
-                <h:outputLabel for="x" value="X Position:" />
-                <h:inputText id="x"
-                             value="#{bouncerController.current.x}"
-                             required="true" />
+                <h:panelGrid columns="2">
 
-                <h:outputLabel for="y" value="Y Position:" />
-                <h:inputText id="y"
-                             value="#{bouncerController.current.y}"
-                             required="true" />
+                    <h:outputLabel for="x" value="#{bundle.BouncerX}" />
+                    <h:inputText id="x"
+                                 value="#{bouncerController.current.x}"
+                                 required="true"
+                                 requiredMessage="#{bundle.BouncerXRequired}"
+                                 converterMessage="#{bundle.BouncerXInvalid}"
+                                 validatorMessage="#{bundle.BouncerXInvalid}" />
 
-                <h:outputLabel for="ySpeed" value="Y Speed:" />
-                <h:inputText id="ySpeed"
-                             value="#{bouncerController.current.ySpeed}"
-                             required="true" />
+                    <h:outputLabel for="y" value="#{bundle.BouncerY}" />
+                    <h:inputText id="y"
+                                 value="#{bouncerController.current.y}"
+                                 required="true"
+                                 requiredMessage="#{bundle.BouncerYRequired}"
+                                 converterMessage="#{bundle.BouncerYInvalid}"
+                                 validatorMessage="#{bundle.BouncerYInvalid}" />
 
-                <h:outputLabel for="size" value="Size:" />
-                <h:inputText id="size"
-                             value="#{bouncerController.current.size}"
-                             required="true" />
+                    <h:outputLabel for="ySpeed" value="#{bundle.BouncerYSpeed}" />
+                    <h:inputText id="ySpeed"
+                                 value="#{bouncerController.current.ySpeed}"
+                                 required="true"
+                                 requiredMessage="#{bundle.BouncerYSpeedRequired}"
+                                 converterMessage="#{bundle.BouncerYSpeedInvalid}"
+                                 validatorMessage="#{bundle.BouncerYSpeedInvalid}" />
 
-            </h:panelGrid>
+                    <h:outputLabel for="size" value="#{bundle.BouncerSize}" />
+                    <h:inputText id="size"
+                                 value="#{bouncerController.current.size}"
+                                 required="true"
+                                 requiredMessage="#{bundle.BouncerSizeRequired}"
+                                 converterMessage="#{bundle.BouncerSizeInvalid}"
+                                 validatorMessage="#{bundle.BouncerSizeInvalid}" />
 
-            <h:commandButton value="Save"
-                             action="#{bouncerController.create}" />
+                </h:panelGrid>
 
-            <h:commandButton value="Cancel"
-                             action="List?faces-redirect=true"
-                             immediate="true" />
-        </h:form>
-    </h:body>
+                <h:commandButton id="save"
+                                 value="#{bundle.Save}"
+                                 action="#{bouncerController.create}" />
+
+                <h:commandButton id="cancel"
+                                 value="#{bundle.Cancel}"
+                                 action="List?faces-redirect=true"
+                                 immediate="true" />
+            </h:form>
+        </h:body>
+
+    </f:view>
+
 </html>
