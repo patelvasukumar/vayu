@@ -1,29 +1,47 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      lang="#{localeBean.language}">
 
-    <h:head>
-        <title>#{bundle.IndexTitle}</title>
-    </h:head>
+    <f:view locale="#{localeBean.locale}">
 
-    <h:body>
-        <h1>#{bundle.IndexTitle}</h1>
+        <h:head>
+            <title>#{bundle.IndexTitle}</title>
+        </h:head>
 
-        <h:panelGroup id="signedIn" layout="block" rendered="#{authController.loggedIn}">
-            #{bundle.SignedInAs} <strong>#{authController.username}</strong>
-            <h:form id="logoutForm">
-                <h:commandButton id="logout" value="#{bundle.Logout}" action="#{authController.logout}" />
+        <h:body>
+            <h1>#{bundle.IndexTitle}</h1>
+
+            <h:form id="languageForm">
+                <h:outputLabel for="language" value="#{bundle.LanguageLabel}" />
+                <h:selectOneMenu id="language"
+                                 value="#{localeBean.language}"
+                                 onchange="this.form.submit()">
+                    <f:selectItem itemValue="en" itemLabel="English" />
+                    <f:selectItem itemValue="hi" itemLabel="हिन्दी" />
+                    <f:selectItem itemValue="vi" itemLabel="Tiếng Việt" />
+                </h:selectOneMenu>
             </h:form>
-        </h:panelGroup>
 
-        <h:panelGroup id="notSignedIn" layout="block" rendered="#{not authController.loggedIn}">
-            #{bundle.NotSignedIn}
-        </h:panelGroup>
+            <h:panelGroup id="signedIn" layout="block" rendered="#{authController.loggedIn}">
+                #{bundle.SignedInAs} <strong>#{authController.username}</strong>
+                <h:form id="logoutForm">
+                    <h:commandButton id="logout" value="#{bundle.Logout}" action="#{authController.logout}" />
+                </h:form>
+            </h:panelGroup>
 
-        <ul>
-            <li><h:link id="bouncersLink" outcome="/bouncer/List" value="#{bundle.IndexBouncers}" /></li>
-            <li><h:link id="usersLink" outcome="/appuser/List" value="#{bundle.IndexUsers}" /></li>
-        </ul>
-    </h:body>
+            <h:panelGroup id="notSignedIn" layout="block" rendered="#{not authController.loggedIn}">
+                #{bundle.NotSignedIn}
+            </h:panelGroup>
+
+            <ul>
+                <li><h:link id="bouncersLink" outcome="/bouncer/List" value="#{bundle.IndexBouncers}" /></li>
+                <li><h:link id="usersLink" outcome="/appuser/List" value="#{bundle.IndexUsers}" /></li>
+                <li><a id="reactLink" href="#{request.contextPath}/react/index.html">#{bundle.IndexReact}</a></li>
+            </ul>
+        </h:body>
+
+    </f:view>
 
 </html>
