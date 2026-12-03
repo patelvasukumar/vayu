@@ -1,3 +1,8 @@
+/*
+ * BouncerPreview.java
+ * Draws the bouncers on a canvas and moves them smoothly.
+ */
+
 package com.vayu.mobile;
 
 import java.util.HashMap;
@@ -24,10 +29,16 @@ final class BouncerPreview extends Pane {
     private final AnimationTimer timer;
     private List<BouncerInfo> targets = List.of();
 
+    /**
+     * Creates the canvas and the timer that draws each frame.
+     */
     BouncerPreview() {
         getStyleClass().add("preview");
         getChildren().add(canvas);
         timer = new AnimationTimer() {
+            /**
+             * Draws a new frame.
+             */
             @Override
             public void handle(long now) {
                 draw();
@@ -35,18 +46,30 @@ final class BouncerPreview extends Pane {
         };
     }
 
+    /**
+     * Sets the latest bouncers to draw.
+     */
     void show(List<BouncerInfo> bouncers) {
         targets = List.copyOf(bouncers);
     }
 
+    /**
+     * Starts the animation.
+     */
     void start() {
         timer.start();
     }
 
+    /**
+     * Stops the animation.
+     */
     void stop() {
         timer.stop();
     }
 
+    /**
+     * Keeps the canvas square and in the middle.
+     */
     @Override
     protected void layoutChildren() {
         double side = Math.min(getWidth(), getHeight());
@@ -55,11 +78,17 @@ final class BouncerPreview extends Pane {
         canvas.relocate((getWidth() - side) / 2, (getHeight() - side) / 2);
     }
 
+    /**
+     * Makes the preview as tall as it is wide.
+     */
     @Override
     protected double computePrefHeight(double width) {
         return width > 0 ? width : 300;
     }
 
+    /**
+     * Draws the frame and each bouncer at its position and size.
+     */
     private void draw() {
         GraphicsContext g = canvas.getGraphicsContext2D();
         double side = canvas.getWidth();

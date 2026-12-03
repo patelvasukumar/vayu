@@ -1,3 +1,10 @@
+/*
+ * app.jsx
+ * React page that shows the live bouncers.
+ * The user signs in, sees the bouncers in a table and on an animated canvas,
+ * and can create, edit and delete bouncers through the RESTful API.
+ */
+
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -18,6 +25,9 @@ class ApiError extends Error {
     }
 }
 
+/**
+ * Turns the user name and password into a basic authentication value.
+ */
 function encodeCredentials(username, password) {
     const bytes = new TextEncoder().encode(`${username}:${password}`);
     let binary = "";
@@ -27,6 +37,9 @@ function encodeCredentials(username, password) {
     return btoa(binary);
 }
 
+/**
+ * Sends a request to the bouncer API and returns the answer. Throws an error if the request fails.
+ */
 async function callApi(credentials, path, options = {}) {
     const headers = {
         Accept: "application/json",
@@ -56,6 +69,9 @@ async function callApi(credentials, path, options = {}) {
     return response.json();
 }
 
+/**
+ * Returns an easy message for an HTTP error status.
+ */
 function describeStatus(status) {
     switch (status) {
         case 400:
@@ -71,6 +87,9 @@ function describeStatus(status) {
     }
 }
 
+/**
+ * Checks the form values. Returns the bouncer if they are good, or an error message.
+ */
 function validate(values) {
     const rules = [
         ["x", "X", 0, FRAME_WIDTH],
@@ -94,14 +113,23 @@ function validate(values) {
     return { bouncer: result };
 }
 
+/**
+ * Returns a color for the bouncer based on its id.
+ */
 function colorFor(id) {
     return COLORS[Math.abs(Number(id)) % COLORS.length];
 }
 
+/**
+ * Sign in form for the user name and password.
+ */
 function LoginForm({ onLogin, error, busy }) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
+    /**
+     * Sends the user name and password when the form is submitted.
+     */
     function handleSubmit(event) {
         event.preventDefault();
         onLogin({ username: username.trim(), password });
@@ -121,18 +149,30 @@ function LoginForm({ onLogin, error, busy }) {
     );
 }
 
+/**
+ * Canvas that shows the bouncers moving.
+ */
 function BouncerCanvas({ bouncers }) {
     const canvasRef = useRef(null);
     const targetsRef = useRef(bouncers);
     const shownRef = useRef(new Map());
 
+    /**
+     * Keeps the newest bouncer list for the animation.
+     */
     useEffect(() => {
         targetsRef.current = bouncers;
     }, [bouncers]);
 
+    /**
+     * Starts the animation and stops it when the canvas is removed.
+     */
     useEffect(() => {
         let frameId;
 
+        /**
+         * Draws one frame and moves each bouncer a little toward its new position.
+         */
         function drawFrame() {
             const canvas = canvasRef.current;
             const ctx = canvas.getContext("2d");
@@ -194,6 +234,9 @@ function BouncerCanvas({ bouncers }) {
     );
 }
 
+/**
+ * Table that shows the position, speed and size of each bouncer with edit and delete buttons.
+ */
 function BouncerTable({ bouncers, selectedId, onEdit, onDelete }) {
     if (bouncers.length === 0) {
         return <p id="emptyMessage" className="hint">No bouncers yet. Create one below.</p>;
@@ -232,11 +275,20 @@ function BouncerTable({ bouncers, selectedId, onEdit, onDelete }) {
     );
 }
 
+/**
+ * Form used to create or edit a bouncer.
+ */
 function BouncerForm({ id, title, values, onChange, onSubmit, onCancel, submitLabel, busy }) {
+    /**
+     * Saves the new value when a field changes.
+     */
     function handleField(event) {
         onChange({ ...values, [event.target.name]: event.target.value });
     }
 
+    /**
+     * Saves the bouncer when the form is submitted.
+     */
     function handleSubmit(event) {
         event.preventDefault();
         onSubmit();
@@ -259,6 +311,9 @@ function BouncerForm({ id, title, values, onChange, onSubmit, onCancel, submitLa
     );
 }
 
+/**
+ * Main part of the page. It handles sign in, updates and changes to bouncers.
+ */
 function App() {
     const [credentials, setCredentials] = useState(null);
     const [bouncers, setBouncers] = useState([]);
@@ -271,10 +326,16 @@ function App() {
     const [newBouncer, setNewBouncer] = useState(NEW_BOUNCER);
     const [saving, setSaving] = useState(false);
 
+    /**
+     * Returns the bouncers sorted by id.
+     */
     function sortById(list) {
         return [...list].sort((a, b) => a.id - b.id);
     }
 
+    /**
+     * Signs the user out and clears the page.
+     */
     function signOut(reason) {
         setCredentials(null);
         setBouncers([]);
@@ -284,6 +345,9 @@ function App() {
         setLoginError(reason ?? "");
     }
 
+    /**
+     * Tries to sign in by getting the bouncer list.
+     */
     async function handleLogin(attempt) {
         setSigningIn(true);
         setLoginError("");
@@ -299,6 +363,9 @@ function App() {
         }
     }
 
+    /**
+     * Gets the bouncer list again and again while the user is signed in.
+     */
     useEffect(() => {
         if (!credentials) {
             return undefined;
@@ -306,6 +373,9 @@ function App() {
         let stopped = false;
         let timerId;
 
+        /**
+         * Gets the bouncers once. Signs the user out if access is denied.
+         */
         async function poll() {
             try {
                 const data = await callApi(credentials, "");
@@ -338,6 +408,9 @@ function App() {
         };
     }, [credentials]);
 
+    /**
+     * Runs a change and shows a message when it works or fails.
+     */
     async function runChange(action, successText) {
         setSaving(true);
         setMessage(null);
@@ -357,6 +430,9 @@ function App() {
         }
     }
 
+    /**
+     * Creates a new bouncer with the values from the form.
+     */
     async function handleCreate() {
         const { bouncer, error } = validate(newBouncer);
         if (error) {
@@ -372,6 +448,9 @@ function App() {
         }
     }
 
+    /**
+     * Opens the edit form with the values of the chosen bouncer.
+     */
     function handleEdit(bouncer) {
         setMessage(null);
         setDraft({
@@ -383,6 +462,9 @@ function App() {
         });
     }
 
+    /**
+     * Saves the changes made in the edit form.
+     */
     async function handleSaveDraft() {
         const { bouncer, error } = validate(draft);
         if (error) {
@@ -399,6 +481,9 @@ function App() {
         }
     }
 
+    /**
+     * Deletes the chosen bouncer after the user confirms.
+     */
     async function handleDelete(bouncer) {
         if (!window.confirm(`Delete bouncer ${bouncer.id}?`)) {
             return;

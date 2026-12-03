@@ -1,3 +1,8 @@
+/*
+ * AdminAccountInitializer.java
+ * Creates a default admin account when the application starts with no users.
+ */
+
 package cst8218.pate1541.bouncergame.business;
 
 import cst8218.pate1541.bouncergame.entity.AppUser;
@@ -16,6 +21,9 @@ public class AdminAccountInitializer {
     @EJB
     private AppUserFacade appUserFacade;
 
+    /**
+     * Adds the admin user in AdmGroup if the APPUSER table is empty.
+     */
     @PostConstruct
     public void createDefaultAdmin() {
         if (appUserFacade.count() > 0) {

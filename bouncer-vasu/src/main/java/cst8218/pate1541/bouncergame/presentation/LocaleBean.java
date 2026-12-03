@@ -1,3 +1,9 @@
+/*
+ * LocaleBean.java
+ * Remembers the language the user chose for the pages.
+ * The supported languages are English, Hindi and Vietnamese.
+ */
+
 package cst8218.pate1541.bouncergame.presentation;
 
 import jakarta.annotation.PostConstruct;
@@ -19,6 +25,9 @@ public class LocaleBean implements Serializable {
 
     private Locale locale;
 
+    /**
+     * Starts with the browser language if it is supported, otherwise English.
+     */
     @PostConstruct
     public void init() {
         UIViewRoot viewRoot = FacesContext.getCurrentInstance().getViewRoot();
@@ -30,14 +39,23 @@ public class LocaleBean implements Serializable {
         }
     }
 
+    /**
+     * Returns the chosen locale.
+     */
     public Locale getLocale() {
         return locale;
     }
 
+    /**
+     * Returns the code of the chosen language.
+     */
     public String getLanguage() {
         return locale.getLanguage();
     }
 
+    /**
+     * Changes the language if it is supported.
+     */
     public void setLanguage(String language) {
         if (language == null || !SUPPORTED_LANGUAGES.contains(language)) {
             return;

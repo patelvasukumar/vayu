@@ -1,3 +1,9 @@
+/*
+ * BouncerFacadeREST.java
+ * RESTful resource for bouncers at the path resources/bouncers.
+ * Only users in APIGroup or AdmGroup can use it.
+ */
+
 package cst8218.pate1541.bouncergame.rest;
 import cst8218.pate1541.bouncergame.business.BouncerFacade;
 import cst8218.pate1541.bouncergame.entity.Bouncer;
@@ -28,12 +34,18 @@ public class BouncerFacadeREST {
     @EJB
     private BouncerFacade bouncerFacade;
 
+    /**
+     * Returns all bouncers.
+     */
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public Response findAll() {
         return Response.ok(bouncerFacade.findAll()).build();
     }
 
+    /**
+     * Returns one bouncer by its id, or 404 if it does not exist.
+     */
     @GET
     @Path("{id}")
     @Produces(MediaType.APPLICATION_JSON)
@@ -47,6 +59,9 @@ public class BouncerFacadeREST {
         return Response.ok(bouncer).build();
     }
 
+    /**
+     * Returns the number of bouncers as plain text.
+     */
     @GET
     @Path("count")
     @Produces(MediaType.TEXT_PLAIN)
@@ -56,6 +71,10 @@ public class BouncerFacadeREST {
 
     }
 
+/**
+ * Creates a new bouncer from the request body.
+ * Missing values get default values. The request must not contain an id.
+ */
 @POST
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
@@ -93,6 +112,9 @@ public Response create(@Valid Bouncer entity, @Context UriInfo uriInfo) {
 
 }
 
+/**
+ * Updates only the values that are sent for the bouncer with the given id.
+ */
 @PATCH
 @Path("{id}")
 @Consumes(MediaType.APPLICATION_JSON)
@@ -136,6 +158,9 @@ public Response patch(@PathParam("id") Long id,
     return Response.ok(existing).build();
 }
 
+/**
+ * Rejects PUT on the whole list because it is not allowed.
+ */
 @PUT
 public Response editAll(){
 
@@ -143,6 +168,10 @@ public Response editAll(){
 
 }
 
+/**
+ * Replaces all values of the bouncer with the given id.
+ * Missing values are set back to their default values.
+ */
 @PUT
 @Path("{id}")
 @Consumes(MediaType.APPLICATION_JSON)
@@ -176,6 +205,9 @@ public Response put(@PathParam("id") Long id, Bouncer replacement) {
     return Response.ok(existing).build();
 }
 
+/**
+ * Deletes the bouncer with the given id.
+ */
 @DELETE
 @Path("{id}")
 public Response delete(@PathParam("id") Long id) {

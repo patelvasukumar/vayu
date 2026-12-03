@@ -1,3 +1,9 @@
+/*
+ * VayuMobile.java
+ * Main class of the mobile app. The user signs in and sees the live list of bouncers
+ * with their position and size.
+ */
+
 package com.vayu.mobile;
 
 import java.io.IOException;
@@ -46,6 +52,9 @@ public class VayuMobile extends Application {
     private String lastServer = defaultServerUrl();
     private String lastUsername = "";
 
+    /**
+     * Opens the app window and shows the sign in screen.
+     */
     @Override
     public void start(Stage stage) {
         scene = new Scene(new Region(), sceneWidth(), sceneHeight());
@@ -56,11 +65,17 @@ public class VayuMobile extends Application {
         stage.show();
     }
 
+    /**
+     * Stops checking for updates when the app closes.
+     */
     @Override
     public void stop() {
         stopPolling();
     }
 
+    /**
+     * Shows the sign in screen with an optional error message.
+     */
     private void showLogin(String message) {
         stopPolling();
         client = null;
@@ -123,6 +138,9 @@ public class VayuMobile extends Application {
         show(root);
     }
 
+    /**
+     * Tries to sign in and opens the bouncer list if it works.
+     */
     private void signIn(BouncerClient candidate, Label error, Button connect) {
         Thread worker = new Thread(() -> {
             try {
@@ -146,6 +164,9 @@ public class VayuMobile extends Application {
         worker.start();
     }
 
+    /**
+     * Shows the screen with the bouncer list and the preview.
+     */
     private void showBouncers() {
         Label title = new Label("Bouncers");
         title.getStyleClass().add("heading");
@@ -184,6 +205,9 @@ public class VayuMobile extends Application {
         preview.start();
     }
 
+    /**
+     * Shows the latest bouncers and the time of the update.
+     */
     private void update(List<BouncerInfo> latest) {
         bouncers.setAll(latest);
         preview.show(latest);
@@ -193,6 +217,9 @@ public class VayuMobile extends Application {
         statusLabel.setText("Updated " + LocalTime.now().format(TIME));
     }
 
+    /**
+     * Starts asking the server for the bouncers every second.
+     */
     private void startPolling() {
         if (poller != null) {
             poller.shutdownNow();
@@ -206,6 +233,9 @@ public class VayuMobile extends Application {
         poller.scheduleWithFixedDelay(() -> poll(current), POLL_SECONDS, POLL_SECONDS, TimeUnit.SECONDS);
     }
 
+    /**
+     * Gets the bouncers once and updates the screen or shows the problem.
+     */
     private void poll(BouncerClient current) {
         try {
             List<BouncerInfo> latest = current.fetchBouncers();
@@ -234,6 +264,9 @@ public class VayuMobile extends Application {
         }
     }
 
+    /**
+     * Shows an error message on the bouncer screen.
+     */
     private void showProblem(String message) {
         if (statusLabel == null) {
             return;
@@ -244,6 +277,9 @@ public class VayuMobile extends Application {
         statusLabel.setText(message);
     }
 
+    /**
+     * Stops asking the server for updates.
+     */
     private void stopPolling() {
         if (poller != null) {
             poller.shutdownNow();
@@ -254,27 +290,42 @@ public class VayuMobile extends Application {
         }
     }
 
+    /**
+     * Puts a new screen in the window.
+     */
     private void show(Parent root) {
         scene.setRoot(root);
     }
 
+    /**
+     * Creates a label for a form field.
+     */
     private static Label fieldLabel(String text) {
         Label label = new Label(text);
         label.getStyleClass().add("field-label");
         return label;
     }
 
+    /**
+     * Creates an empty space with the given height.
+     */
     private static Region spacer(double height) {
         Region region = new Region();
         region.setMinHeight(height);
         return region;
     }
 
+    /**
+     * Returns true if the app runs on Android or iOS.
+     */
     private static boolean isMobile() {
         String platform = System.getProperty("javafx.platform", "desktop");
         return "android".equals(platform) || "ios".equals(platform);
     }
 
+    /**
+     * Returns the window width. On a phone it uses the full screen.
+     */
     private static double sceneWidth() {
         if (isMobile()) {
             Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
@@ -283,6 +334,9 @@ public class VayuMobile extends Application {
         return 400;
     }
 
+    /**
+     * Returns the window height. On a phone it uses the full screen.
+     */
     private static double sceneHeight() {
         if (isMobile()) {
             Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
@@ -291,6 +345,9 @@ public class VayuMobile extends Application {
         return 760;
     }
 
+    /**
+     * Returns the default server address. The Android emulator uses 10.0.2.2.
+     */
     private static String defaultServerUrl() {
         String platform = System.getProperty("javafx.platform", "desktop");
         if ("android".equals(platform)) {
@@ -313,6 +370,9 @@ public class VayuMobile extends Application {
             layout.setAlignment(Pos.CENTER_LEFT);
         }
 
+        /**
+         * Shows the color, id, position, size and speed of one bouncer in the list.
+         */
         @Override
         protected void updateItem(BouncerInfo bouncer, boolean empty) {
             super.updateItem(bouncer, empty);
@@ -330,6 +390,9 @@ public class VayuMobile extends Application {
         }
     }
 
+    /**
+     * Starts the app.
+     */
     public static void main(String[] args) {
         launch(args);
     }

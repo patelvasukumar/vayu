@@ -1,3 +1,9 @@
+/*
+ * AppUser.java
+ * Entity class for a user account stored in the APPUSER table.
+ * It keeps the user id, the hashed password and the group of the user.
+ */
+
 package cst8218.pate1541.bouncergame.entity;
 
 import jakarta.enterprise.inject.spi.CDI;
@@ -46,26 +52,44 @@ public class AppUser implements Serializable {
     @Column(name = "GROUPNAME", nullable = false, length = 50)
     private String groupname;
 
+    /**
+     * Returns the id of the user.
+     */
     public Long getId() {
         return id;
     }
 
+    /**
+     * Sets the id of the user.
+     */
     public void setId(Long id) {
         this.id = id;
     }
 
+    /**
+     * Returns the user id used to sign in.
+     */
     public String getUserid() {
         return userid;
     }
 
+    /**
+     * Sets the user id used to sign in.
+     */
     public void setUserid(String userid) {
         this.userid = userid;
     }
 
+    /**
+     * Returns an empty value so the password is never shown on a page.
+     */
     public String getPassword() {
         return "";
     }
 
+    /**
+     * Hashes the new password and saves the hash. An empty password keeps the old one.
+     */
     public void setPassword(String password) {
         if (password == null || password.isEmpty()) {
             return;
@@ -75,23 +99,38 @@ public class AppUser implements Serializable {
         passwordEntry = passwordHash.generate(password.toCharArray());
     }
 
+    /**
+     * Returns true if the user already has a saved password.
+     */
     public boolean isPasswordSet() {
         return passwordEntry != null && !passwordEntry.isEmpty();
     }
 
+    /**
+     * Returns the group of the user.
+     */
     public String getGroupname() {
         return groupname;
     }
 
+    /**
+     * Sets the group of the user.
+     */
     public void setGroupname(String groupname) {
         this.groupname = groupname;
     }
 
+    /**
+     * Returns a hash code based on the id.
+     */
     @Override
     public int hashCode() {
         return id != null ? id.hashCode() : 0;
     }
 
+    /**
+     * Returns true if both objects are users with the same id.
+     */
     @Override
     public boolean equals(Object object) {
         if (!(object instanceof AppUser)) {
@@ -104,6 +143,9 @@ public class AppUser implements Serializable {
         return this.id.equals(other.id);
     }
 
+    /**
+     * Returns the user as text.
+     */
     @Override
     public String toString() {
         return "cst8218.pate1541.bouncergame.entity.AppUser[ id=" + id + " ]";

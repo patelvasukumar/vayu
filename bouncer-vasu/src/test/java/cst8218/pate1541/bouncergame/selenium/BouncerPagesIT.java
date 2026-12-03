@@ -1,3 +1,8 @@
+/*
+ * BouncerPagesIT.java
+ * Selenium tests for the bouncer JSF pages.
+ */
+
 package cst8218.pate1541.bouncergame.selenium;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -16,6 +21,9 @@ class BouncerPagesIT extends SeleniumTestBase {
     private static final By SAVE_BUTTON = By.id("bouncerCreateForm:save");
     private static final By MESSAGES = By.id("bouncerCreateForm:messages");
 
+    /**
+     * Checks that a JSFGroup user can open the bouncer list.
+     */
     @Test
     void jsfUserCanOpenTheBouncerList() {
         openAs(JSF_USER, JSF_PASSWORD, "/bouncer/List.xhtml");
@@ -24,6 +32,9 @@ class BouncerPagesIT extends SeleniumTestBase {
         assertTrue(driver.findElement(By.id("bouncerListForm:bouncers")).isDisplayed());
     }
 
+    /**
+     * Checks that a new bouncer shows in the list and is gone after it is deleted.
+     */
     @Test
     void creatingABouncerAddsItToTheListAndDeletingRemovesIt() {
         openAs(JSF_USER, JSF_PASSWORD, "/bouncer/List.xhtml");
@@ -46,6 +57,9 @@ class BouncerPagesIT extends SeleniumTestBase {
         assertTrue(driver.findElements(createdRow()).isEmpty());
     }
 
+    /**
+     * Checks that the Create Bouncer page is shown in Vietnamese.
+     */
     @Test
     void createPageIsTranslatedToVietnamese() {
         openAs(JSF_USER, JSF_PASSWORD, "/index.xhtml");
@@ -58,6 +72,9 @@ class BouncerPagesIT extends SeleniumTestBase {
         assertEquals("Lưu", driver.findElement(SAVE_BUTTON).getDomProperty("value"));
     }
 
+    /**
+     * Checks that a missing value shows an error message in Vietnamese.
+     */
     @Test
     void missingValueShowsAVietnameseErrorMessage() {
         openAs(JSF_USER, JSF_PASSWORD, "/index.xhtml");
@@ -71,6 +88,9 @@ class BouncerPagesIT extends SeleniumTestBase {
         assertTrue(driver.findElement(MESSAGES).getText().contains("Vị trí X là bắt buộc."));
     }
 
+    /**
+     * Checks that a value out of range shows an error message in Hindi.
+     */
     @Test
     void outOfRangeValueShowsAHindiErrorMessage() {
         openAs(JSF_USER, JSF_PASSWORD, "/index.xhtml");
@@ -86,6 +106,9 @@ class BouncerPagesIT extends SeleniumTestBase {
         assertTrue(driver.findElement(MESSAGES).getText().contains("X स्थिति 0 से 500 तक की पूर्ण संख्या होनी चाहिए।"));
     }
 
+    /**
+     * Fills in all fields of the Create Bouncer form.
+     */
     private void fillCreateForm(String x, String y, String ySpeed, String size) {
         type("bouncerCreateForm:x", x);
         type("bouncerCreateForm:y", y);
@@ -93,12 +116,18 @@ class BouncerPagesIT extends SeleniumTestBase {
         type("bouncerCreateForm:size", size);
     }
 
+    /**
+     * Clears a field and types a new value into it.
+     */
     private void type(String id, String value) {
         WebElement field = driver.findElement(By.id(id));
         field.clear();
         field.sendKeys(value);
     }
 
+    /**
+     * Finds the table row of the bouncer created by the test.
+     */
     private By createdRow() {
         return By.xpath("//table[@id='bouncerListForm:bouncers']/tbody/tr[td[2][normalize-space()='123'] and td[5][normalize-space()='37']]");
     }

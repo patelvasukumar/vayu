@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Web settings for the application.
+    Sets up the JSF servlet and the security rules for each group:
+    bouncer pages for JSFGroup and AdmGroup, user pages for AdmGroup only,
+    and the RESTful API for APIGroup and AdmGroup.
+-->
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"

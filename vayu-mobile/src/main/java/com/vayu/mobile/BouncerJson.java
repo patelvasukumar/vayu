@@ -1,3 +1,8 @@
+/*
+ * BouncerJson.java
+ * Reads the JSON list of bouncers sent by the API.
+ */
+
 package com.vayu.mobile;
 
 import java.util.ArrayList;
@@ -13,9 +18,15 @@ final class BouncerJson {
     private static final Pattern OBJECT = Pattern.compile("\\{([^{}]*)\\}");
     private static final Pattern NUMBER_FIELD = Pattern.compile("\"(\\w+)\"\\s*:\\s*(-?\\d+|null)");
 
+    /**
+     * Private constructor because this class only has static methods.
+     */
     private BouncerJson() {
     }
 
+    /**
+     * Turns the JSON text into a list of bouncers.
+     */
     static List<BouncerInfo> parseList(String json) {
         String text = json == null ? "" : json.trim();
         if (!text.startsWith("[")) {
@@ -42,6 +53,9 @@ final class BouncerJson {
         return bouncers;
     }
 
+    /**
+     * Returns a number field of a bouncer, or 0 if it is missing.
+     */
     private static int intField(Map<String, Long> fields, String name) {
         return fields.getOrDefault(name, 0L).intValue();
     }

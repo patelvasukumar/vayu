@@ -1,3 +1,9 @@
+/*
+ * JakartaRestConfiguration.java
+ * Sets the base path of the RESTful API and sets up security for the application.
+ * Users sign in with basic authentication and are checked against the APPUSER table.
+ */
+
 package cst8218.pate1541.bouncer.vasu;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.security.enterprise.authentication.mechanism.http.BasicAuthenticationMechanismDefinition;

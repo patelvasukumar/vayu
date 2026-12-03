@@ -1,3 +1,8 @@
+/*
+ * BouncerClient.java
+ * Connects to the bouncer RESTful API with basic authentication.
+ */
+
 package com.vayu.mobile;
 
 import java.io.IOException;
@@ -17,6 +22,9 @@ final class BouncerClient {
     private final String authorization;
     private final String username;
 
+    /**
+     * Creates the client for the given server and user.
+     */
     BouncerClient(String serverUrl, String username, String password) {
         String base = serverUrl.trim();
         while (base.endsWith("/")) {
@@ -29,10 +37,16 @@ final class BouncerClient {
         this.authorization = "Basic " + Base64.getEncoder().encodeToString(pair.getBytes(StandardCharsets.UTF_8));
     }
 
+    /**
+     * Returns the user name of the client.
+     */
     String username() {
         return username;
     }
 
+    /**
+     * Gets the list of bouncers from the API. Throws an error if the request fails.
+     */
     List<BouncerInfo> fetchBouncers() throws IOException {
         HttpURLConnection connection;
         try {

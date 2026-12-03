@@ -1,3 +1,8 @@
+/*
+ * BouncerTest.java
+ * JUnit tests for the movement rules of the Bouncer entity.
+ */
+
 package cst8218.pate1541.bouncergame.entity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -12,6 +17,9 @@ class BouncerTest {
 
     private Bouncer bouncer;
 
+    /**
+     * Creates a new bouncer before each test.
+     */
     @BeforeEach
     void createBouncer() {
         bouncer = new Bouncer();
@@ -21,6 +29,9 @@ class BouncerTest {
         bouncer.setSize(30);
     }
 
+    /**
+     * Checks that gravity makes a falling bouncer faster and moves it down.
+     */
     @Test
     void gravityIncreasesDownwardSpeedAndMovesBouncerDown() {
         bouncer.timeStep();
@@ -29,6 +40,9 @@ class BouncerTest {
         assertEquals(101, bouncer.getY());
     }
 
+    /**
+     * Checks that a bouncer moving up slows down because of gravity.
+     */
     @Test
     void movingUpSlowsDownBecauseOfGravity() {
         bouncer.setySpeed(-5);
@@ -39,6 +53,9 @@ class BouncerTest {
         assertEquals(96, bouncer.getY());
     }
 
+    /**
+     * Checks that a speed just below the maximum grows to the maximum.
+     */
     @Test
     void speedJustBelowMaximumReachesMaximum() {
         bouncer.setySpeed(Bouncer.MAX_SPEED - 1);
@@ -49,6 +66,9 @@ class BouncerTest {
         assertEquals(100 + Bouncer.MAX_SPEED, bouncer.getY());
     }
 
+    /**
+     * Checks that a speed at the maximum does not grow any more.
+     */
     @Test
     void speedAtMaximumDoesNotGrowAnyFurther() {
         bouncer.setySpeed(Bouncer.MAX_SPEED);
@@ -59,6 +79,9 @@ class BouncerTest {
         assertEquals(100 + Bouncer.MAX_SPEED, bouncer.getY());
     }
 
+    /**
+     * Checks that an upward speed over the maximum is brought back to the maximum.
+     */
     @Test
     void upwardSpeedBeyondMaximumIsClamped() {
         bouncer.setySpeed(-15);
@@ -69,6 +92,9 @@ class BouncerTest {
         assertEquals(100 - Bouncer.MAX_SPEED, bouncer.getY());
     }
 
+    /**
+     * Checks that a bouncer stops at the floor and bounces up with less speed.
+     */
     @Test
     void hittingTheFloorStopsAtTheFloorAndBouncesUpWithLessSpeed() {
         bouncer.setY(495);
@@ -80,6 +106,9 @@ class BouncerTest {
         assertEquals(-(Bouncer.MAX_SPEED - Bouncer.DECAY_RATE), bouncer.getySpeed());
     }
 
+    /**
+     * Checks that landing exactly on the floor also makes the bouncer bounce.
+     */
     @Test
     void landingExactlyOnTheFloorAlsoBounces() {
         bouncer.setY(490);
@@ -91,6 +120,9 @@ class BouncerTest {
         assertEquals(-9, bouncer.getySpeed());
     }
 
+    /**
+     * Checks that a bouncer stops at the top and turns back with less speed.
+     */
     @Test
     void hittingTheCeilingStopsAtTheTopAndReversesWithLessSpeed() {
         bouncer.setY(5);
@@ -102,6 +134,9 @@ class BouncerTest {
         assertEquals(8, bouncer.getySpeed());
     }
 
+    /**
+     * Checks that a bouncer resting on the floor stays there.
+     */
     @Test
     void bouncerAtRestOnTheFloorStaysThere() {
         bouncer.setY(Bouncer.FRAME_HEIGHT);
@@ -115,6 +150,9 @@ class BouncerTest {
         assertEquals(0, bouncer.getySpeed());
     }
 
+    /**
+     * Checks that a slow bouncer touching the floor stops moving.
+     */
     @Test
     void slowBouncerTouchingTheFloorComesToRest() {
         bouncer.setY(Bouncer.FRAME_HEIGHT - 1);
@@ -126,6 +164,9 @@ class BouncerTest {
         assertEquals(0, bouncer.getySpeed());
     }
 
+    /**
+     * Checks that a dropped bouncer stops on the floor after some time.
+     */
     @Test
     void droppedBouncerEventuallyComesToRestOnTheFloor() {
         bouncer.setY(0);
@@ -139,6 +180,9 @@ class BouncerTest {
         assertEquals(0, bouncer.getySpeed());
     }
 
+    /**
+     * Checks that each bounce is lower than the one before.
+     */
     @Test
     void eachBounceIsLowerThanThePreviousOne() {
         bouncer.setY(0);
@@ -164,6 +208,9 @@ class BouncerTest {
         assertEquals(3, bouncesSeen);
     }
 
+    /**
+     * Checks that a time step does nothing when the bouncer has no position.
+     */
     @Test
     void timeStepDoesNothingWithoutAPosition() {
         bouncer.setY(null);
@@ -175,6 +222,9 @@ class BouncerTest {
         assertEquals(4, bouncer.getySpeed());
     }
 
+    /**
+     * Checks that a time step does nothing when the bouncer has no speed.
+     */
     @Test
     void timeStepDoesNothingWithoutASpeed() {
         bouncer.setySpeed(null);
@@ -185,6 +235,9 @@ class BouncerTest {
         assertNull(bouncer.getySpeed());
     }
 
+    /**
+     * Checks that a time step never changes x or the size.
+     */
     @Test
     void timeStepNeverChangesXOrSize() {
         bouncer.setySpeed(7);
@@ -197,6 +250,9 @@ class BouncerTest {
         assertEquals(30, bouncer.getSize());
     }
 
+    /**
+     * Checks that two bouncers with the same id are equal.
+     */
     @Test
     void bouncersWithTheSameIdAreEqual() {
         Bouncer first = new Bouncer();
@@ -210,6 +266,9 @@ class BouncerTest {
         assertEquals(first.hashCode(), second.hashCode());
     }
 
+    /**
+     * Checks that two bouncers with different ids are not equal.
+     */
     @Test
     void bouncersWithDifferentIdsAreNotEqual() {
         Bouncer first = new Bouncer();
