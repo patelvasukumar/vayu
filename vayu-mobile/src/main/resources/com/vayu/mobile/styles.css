@@ -1,0 +1,94 @@
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 15px;
+    -fx-base: #eef1f6;
+    -fx-accent: #29335c;
+    -fx-focus-color: #29335c;
+}
+
+.screen {
+    -fx-background-color: #eef1f6;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(27, 31, 36, 0.15), 8, 0, 0, 2);
+}
+
+.title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #29335c;
+}
+
+.heading {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b1f24;
+}
+
+.subtitle {
+    -fx-text-fill: #5b6574;
+}
+
+.field-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.text-field,
+.password-field {
+    -fx-background-radius: 8;
+    -fx-padding: 9 10;
+}
+
+.button {
+    -fx-background-color: #29335c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+}
+
+.button.secondary {
+    -fx-background-color: #dfe4ec;
+    -fx-text-fill: #1b1f24;
+}
+
+.error {
+    -fx-text-fill: #9b2c12;
+}
+
+.status {
+    -fx-text-fill: #5b6574;
+    -fx-font-size: 12px;
+}
+
+.status.error {
+    -fx-text-fill: #9b2c12;
+}
+
+.preview {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+}
+
+.list-view {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+.list-cell {
+    -fx-padding: 10 12;
+}
+
+.cell-title {
+    -fx-font-weight: bold;
+}
+
+.cell-detail {
+    -fx-text-fill: #5b6574;
+    -fx-font-size: 13px;
+}
