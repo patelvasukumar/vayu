@@ -12,6 +12,16 @@ The application is secured with Jakarta Security (database users, hashed passwor
 
 ![Architecture](vayu.drawio.png)
 
+## Demo
+
+[Watch the demo video](Demo.mp4)
+
+## Team
+
+- Vasu
+- Lam
+- Kavya
+
 ## Features
 
 - **Server-side simulation**: an EJB timer (`AdvanceTime`) runs every second and calls `Bouncer.timeStep()` on every bouncer. Gravity adds 1 to the vertical speed, speed is capped at ±10, and each bounce takes 1 off the speed.
