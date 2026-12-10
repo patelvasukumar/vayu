@@ -1,0 +1,4 @@
+1. Ngrok gives 1 hosting for free, but does not allow customizable URL. (Need to pay for it)
+2. Whenever We stopped cloudflared and started again, it generated new URL link for the tunnel server,
+which was problematic because during demo we do not wanted to use a new URL link or if we host this one, 
+and then stopped and host again, we do not wanted to share a new URL link to someone who is previous URL link.
