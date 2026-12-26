@@ -162,3 +162,21 @@ Download `cloudflared.exe` from Cloudflare into the `CloudFlared` folder and run
 | Browser warning page | Yes | No |
 
 The address was the deciding point. With cloudflared, every stop and restart produced a new URL. During a demo the new link had to be shared again, the server address in the mobile app had to be typed again, and anyone holding the old link could no longer reach the app. ngrok's free plan gives one address that stays the same no matter how many times the tunnel restarts, so the link only has to be shared once. The trade-off is that ngrok picks the name, and choosing a custom one needs a paid plan.
+
+### Run with Docker (easiest)
+
+You only need Git and Docker. No JDK, Maven or GlassFish.
+
+```bash
+git clone https://github.com/patelvasukumar/vayu.git
+cd vayu
+cp .env.example .env
+docker compose up --build
+```
+
+Open http://localhost:8080/vayu/ and sign in as `admin` / `admin`.
+
+- Stop: `docker compose down`
+- Stop and delete all data: `docker compose down -v`
+
+### Run without Docker
