@@ -1,0 +1,4 @@
+start-domain
+create-jdbc-connection-pool --datasourceclassname org.postgresql.ds.PGSimpleDataSource --restype javax.sql.DataSource --property serverName=db:portNumber=5432:databaseName=vayu:user=vayu:password=SET_AT_START VayuPool
+set resources.jdbc-resource.jdbc/__default.pool-name=VayuPool
+stop-domain

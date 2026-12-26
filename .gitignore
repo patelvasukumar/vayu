@@ -27,3 +27,4 @@ desktop.ini
 *.MOV
 *.mov
 *.exe
+.env
