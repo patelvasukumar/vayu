@@ -1,0 +1,8 @@
+.git
+**/target
+*.MOV
+*.mp4
+*.apk
+vayu-mobile
+ngrok
+CloudFlared
