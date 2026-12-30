@@ -1,5 +1,7 @@
 # Vayu
 
+[![Vayu CI](https://github.com/patelvasukumar/vayu/actions/workflows/vayu.yml/badge.svg?branch=mergedBranch)](https://github.com/patelvasukumar/vayu/actions/workflows/vayu.yml)
+
 Vayu is a full-stack Java project built around a small physics simulation. Each **bouncer** is a ball inside a 500 × 500 frame: gravity pulls it down, it bounces off the floor and ceiling, and it loses a little speed on every bounce until it comes to rest.
 
 The server moves every bouncer once a second and saves the new state to the database. Three different clients show the same simulation live:
@@ -44,6 +46,7 @@ The application is secured with Jakarta Security (database users, hashed passwor
 | Tests | JUnit 5 and Selenium 4 with Chrome |
 | Build | Maven, NetBeans |
 | Tunnel | ngrok (Cloudflare Tunnel tried as an alternative) |
+| CI | GitHub Actions: runs the unit tests, builds the Docker image and checks that the app starts, on every push |
 
 ## Project structure
 
