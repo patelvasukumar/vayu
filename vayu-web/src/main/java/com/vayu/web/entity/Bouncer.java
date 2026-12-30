@@ -20,7 +20,7 @@ public class Bouncer implements Serializable {
     public static final int FRAME_HEIGHT = 500;
     public static final int INITIAL_SIZE = 30;
     public static final int MAX_SPEED = 10;
-    public static final int GRAVITY_ACCEL = 1;
+    public static final int GRAVITY_ACCEL = -1;   
     public static final int DECAY_RATE = 1;
 
     @Min(0)
