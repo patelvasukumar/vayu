@@ -29,15 +29,25 @@ jobs:
         run: mvn -B test
 
   docker:
-    name: Build Docker image
+    name: Build and start Vayu
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
     steps:
       - name: Download the code
         uses: actions/checkout@v7
 
       - name: Build the image
-        run: docker build -t vayu-web .
+        run: docker compose build
 
-      - name: Show the image
-        run: docker images vayu-web
+      - name: Start Vayu and the database
+        run: docker compose up -d
+
+      - name: Check that Vayu answers
+        run: curl --fail --silent --show-error --retry 30 --retry-delay 5 --retry-all-errors --user admin:admin http://localhost:8080/vayu/resources/bouncers
+
+      - name: Show the logs if something failed
+        if: failure()
+        run: docker compose logs
