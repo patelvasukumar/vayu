@@ -27,3 +27,17 @@ jobs:
       - name: Run the unit tests
         working-directory: vayu-web
         run: mvn -B test
+
+  docker:
+    name: Build Docker image
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the code
+        uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t vayu-web .
+
+      - name: Show the image
+        run: docker images vayu-web
