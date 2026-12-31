@@ -1,4 +1,7 @@
 start-domain
 create-jdbc-connection-pool --datasourceclassname org.postgresql.ds.PGSimpleDataSource --restype javax.sql.DataSource --property serverName=db:portNumber=5432:databaseName=vayu:user=vayu:password=SET_AT_START VayuPool
 set resources.jdbc-resource.jdbc/__default.pool-name=VayuPool
+set resources.jdbc-connection-pool.VayuPool.connection-validation-method=custom-validation
+set resources.jdbc-connection-pool.VayuPool.validation-classname=org.glassfish.api.jdbc.validation.PostgresConnectionValidation
+set resources.jdbc-connection-pool.VayuPool.is-connection-validation-required=true
 stop-domain
