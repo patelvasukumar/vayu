@@ -10,7 +10,7 @@ The server moves every bouncer once a second and saves the new state to the data
 - a **React live view** that animates the bouncers on a canvas
 - a **JavaFX mobile app** for Android, iOS and desktop from one code base
 
-The application is secured with Jakarta Security (database users, hashed passwords, three roles), available in **English, Hindi and Vietnamese**, and can be shared over the internet straight from a laptop through an **ngrok tunnel**.
+The application is secured with Jakarta Security (database users, hashed passwords, three roles), available in **English, Hindi and Vietnamese**, and can be shared over the internet straight from a laptop through an **ngrok tunnel**. It runs with one command in **Docker**, runs on **Kubernetes**, and **GitHub Actions** tests every push to the main branch.
 
 ![Architecture](vayu.drawio.png)
 
@@ -33,6 +33,7 @@ The application is secured with Jakarta Security (database users, hashed passwor
 - **Mobile client**: a JavaFX app built with GluonFX. It signs in, polls the API every second and shows the bouncers as an animated preview and as a list.
 - **Security**: users live in the `APPUSER` table with PBKDF2-hashed passwords and are checked by a database identity store. Access depends on the user's group (see [Roles](#roles)). A default `admin` account is created on first start.
 - **Three languages**: English, Hindi and Vietnamese through resource bundles, with a language selector on the home page.
+- **Survives a database restart**: if the database is not reachable, `AdvanceTime` writes "Database is not ready. Trying again in one second." to the log and tries again, so the simulation continues by itself when the database is back.
 - **Tests**: 17 JUnit tests for the movement rules and 15 Selenium browser tests for the pages, the access rules and the language selector.
 
 ## Tech stack
@@ -40,11 +41,13 @@ The application is secured with Jakarta Security (database users, hashed passwor
 | Part | Technology |
 |---|---|
 | Server | Jakarta EE 10 on GlassFish 7: EJB, JPA, JAX-RS, CDI, Bean Validation, Jakarta Security |
-| Database | GlassFish default data source (`java:comp/DefaultDataSource`), tables created on first deploy |
+| Database | PostgreSQL 17 in Docker and Kubernetes, or the default GlassFish database without Docker. The app uses `java:comp/DefaultDataSource` in both cases, and the tables are created on first deploy |
 | Web UI | Jakarta Faces (Facelets) and React 19 (JSX compiled in the browser by Babel) |
 | Mobile | JavaFX 21 and GluonFX for native Android and iOS builds |
 | Tests | JUnit 5 and Selenium 4 with Chrome |
 | Build | Maven, NetBeans |
+| Containers | Docker (two-stage image) and Docker Compose |
+| Orchestration | Kubernetes: Deployment, StatefulSet, Services, Secret, persistent volume, readiness probes, memory limits |
 | Tunnel | ngrok (Cloudflare Tunnel tried as an alternative) |
 | CI | GitHub Actions: runs the unit tests, builds the Docker image and checks that the app starts, on every push |
 
@@ -60,6 +63,12 @@ Vayu/
 │       ├── rest/            BouncerFacadeREST: the RESTful API
 │       └── presentation/    JSF backing beans (bouncers, users, sign-in, language)
 ├── vayu-mobile/         JavaFX mobile client (Android, iOS, desktop)
+├── Dockerfile           Builds the web app and puts it into a GlassFish image
+├── docker/              GlassFish database settings used by the Dockerfile
+├── compose.yaml         Runs the web app and PostgreSQL with Docker Compose
+├── .env.example         Example of the .env file that holds the database password
+├── k8s/                 Kubernetes files: namespace.yaml, db.yaml, web.yaml
+├── .github/workflows/   vayu.yml: the GitHub Actions workflow
 ├── ngrok/               start-ngrok.bat: opens an ngrok tunnel to port 8080
 ├── CloudFlared/         start-tunnel.bat: opens a Cloudflare quick tunnel to port 8080
 ├── vayu.drawio          Architecture diagram (vayu.drawio.png is the exported image)
@@ -68,7 +77,15 @@ Vayu/
 
 ## Getting started
 
-**Requirements:** JDK 17, Maven, GlassFish 7, NetBeans (optional) and Chrome (for the browser tests). Native mobile builds also need Gluon GraalVM.
+There are three ways to run the web application:
+
+| Way | You need |
+|---|---|
+| [Docker](#run-with-docker-easiest) (easiest) | Git and Docker |
+| [Kubernetes](#run-on-kubernetes) | Git and Docker Desktop with Kubernetes turned on |
+| [Without Docker](#run-without-docker) | JDK 17, Maven, GlassFish 7 and NetBeans (optional) |
+
+The browser tests also need Chrome, and native mobile builds need Gluon GraalVM.
 
 ### Run with Docker (easiest)
 
@@ -86,9 +103,107 @@ Open http://localhost:8080/vayu/ and sign in as `admin` / `admin`.
 - Stop: `docker compose down`
 - Stop and delete all data: `docker compose down -v`
 
-### Run without Docker
+### Run on Kubernetes
 
-### Run the web application
+Vayu runs as two pods: one for the web app and one for the database.
+
+```mermaid
+flowchart LR
+    B[Browser] -->|localhost:8080| SW[Service: web]
+    subgraph K[Kubernetes namespace: vayu]
+        SW --> W[Web pod<br/>GlassFish]
+        W -->|db:5432| SD[Service: db]
+        SD --> D[Database pod: db-0<br/>PostgreSQL]
+        D --> V[(Volume<br/>1 GB)]
+        S[Secret:<br/>vayu-secret] -.-> W
+        S -.-> D
+    end
+```
+
+| File | What it creates |
+|---|---|
+| `k8s/namespace.yaml` | The namespace `vayu` |
+| `k8s/db.yaml` | A Service named `db` and a StatefulSet with one PostgreSQL pod and its volume |
+| `k8s/web.yaml` | A Service on port 8080 and a Deployment with one GlassFish pod |
+
+#### 1. Turn on Kubernetes
+
+In Docker Desktop, open **Settings > Kubernetes**, select **Enable Kubernetes**, choose **Kubeadm** (the one used to test these files) and select **Apply**.
+
+On a computer with 8 GB of memory, close other programs first. Port 8080 must be free, so stop the Docker version with `docker compose down`.
+
+#### 2. Build the image
+
+```bash
+git clone https://github.com/patelvasukumar/vayu.git
+cd vayu
+docker build -t vayu:1.1 .
+```
+
+#### 3. Save the database password in a Secret
+
+```bash
+cp .env.example .env
+```
+
+Change the password in `.env` (use only letters and numbers), then run:
+
+```bash
+kubectl config use-context docker-desktop
+kubectl apply -f k8s/namespace.yaml
+kubectl create secret generic vayu-secret -n vayu --from-env-file=.env
+```
+
+The `.env` file is in `.gitignore`, so the password never goes to GitHub.
+
+#### 4. Start Vayu
+
+```bash
+kubectl apply -f k8s/
+kubectl get pods -n vayu --watch
+```
+
+When both pods show `1/1` and `Running`, open http://localhost:8080/vayu/ and sign in as `admin` / `admin`.
+
+#### 5. Delete a pod and watch it come back
+
+Keep the `--watch` window open and run these in a second terminal, one at a time:
+
+```bash
+kubectl delete pod -l app=web -n vayu
+kubectl delete pod db-0 -n vayu
+```
+
+Kubernetes starts a new pod each time. In a test on an 8 GB laptop, the web pod was ready again after 23.6 seconds. The database pod came back in about 2 seconds with the same name, the same volume and the same bouncers.
+
+#### Stop
+
+| What you want | Command |
+|---|---|
+| Stop and keep the data | `kubectl scale deployment/web statefulset/db --replicas=0 -n vayu` |
+| Start again | `kubectl scale deployment/web statefulset/db --replicas=1 -n vayu` |
+| Delete everything, **including the data** | `kubectl delete namespace vayu` |
+
+#### Why it is built this way
+
+- **Two pods, not one**: the web app can be deleted or updated without stopping the database.
+- **StatefulSet for the database**: a new database pod always gets the name `db-0` and the same volume, so the data stays when the pod is deleted.
+- **The web pod waits**: an init container checks the database every 2 seconds, and GlassFish starts only when the database answers.
+- **Readiness probes**: Kubernetes checks both pods every 5 seconds and sends requests only to a pod that is ready.
+- **Memory limits**: 1200 MB for the web pod and 300 MB for the database, so one pod cannot take all the memory.
+- **Only one web pod**: `AdvanceTime` runs inside every web pod, so two web pods would move each bouncer twice every second. Keep `replicas: 1`. The `Recreate` strategy also stops the old pod before an update starts the new one.
+
+#### If something does not work
+
+| What you see | What to do |
+|---|---|
+| `ErrImagePull` or `ImagePullBackOff` | The image is missing. Run `docker build -t vayu:1.1 .` again |
+| `CreateContainerConfigError` | The Secret is missing. Do step 3 again |
+| The web pod stays at `Init:0/1` | It is waiting for the database. Look at `kubectl logs db-0 -n vayu` |
+| `password authentication failed` in the web log | PostgreSQL keeps the password from its first start. Use the old password, or delete the namespace and start again (this deletes the data) |
+| `TLS handshake timeout` | The computer is probably out of memory. Close other programs or restart Docker Desktop |
+
+### Run without Docker
 
 1. Open `vayu-web` in NetBeans and run it on GlassFish 7, or build it with `mvn package` and deploy the WAR file from `vayu-web/target`.
 2. Open http://localhost:8080/vayu/
@@ -183,5 +298,3 @@ Download `cloudflared.exe` from Cloudflare into the `CloudFlared` folder and run
 | Browser warning page | Yes | No |
 
 The address was the deciding point. With cloudflared, every stop and restart produced a new URL. During a demo the new link had to be shared again, the server address in the mobile app had to be typed again, and anyone holding the old link could no longer reach the app. ngrok's free plan gives one address that stays the same no matter how many times the tunnel restarts, so the link only has to be shared once. The trade-off is that ngrok picks the name, and choosing a custom one needs a paid plan.
-
-
