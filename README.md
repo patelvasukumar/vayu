@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Vayu. A live physics simulation in Java with three clients: web app, React view and mobile app. By Vasu, Lam and Kavya." width="100%">
+  <img src="docs/images/banner.gif" alt="Vayu. A live physics simulation in Java with three clients: web app, React view and mobile app. By Vasu, Lam and Kavya." width="100%">
 </p>
 
 <h1 align="center">Vayu</h1>
