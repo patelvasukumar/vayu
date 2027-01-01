@@ -40,7 +40,7 @@ Each **bouncer** is a ball in a 500 × 500 frame. Gravity pulls it down, it hits
 <table>
   <tr>
     <td width="64%" valign="top"><img src="docs/images/live-view.gif" alt="The React live view. Five balls fall, hit the floor and bounce lower each time, while the table shows their position and speed." width="100%"><br><b>React live view.</b> The balls move and the table changes with them. Played 4 times faster.</td>
-    <td width="36%" valign="top"><img src="docs/images/phone-app.jpg" alt="A hand holds an Android phone with the Vayu app. It shows three balls in the frame and a list with their position, size and speed." width="100%"><br><b>Mobile app.</b> The same simulation on an Android phone.</td>
+    <td width="36%" valign="top"><img src="docs/images/phone-app.gif" alt="A hand holds an Android phone with the Vayu app. Three balls fall and bounce in the frame, and the list changes with their position and speed." width="100%"><br><b>Mobile app.</b> The same simulation on an Android phone. The balls bounce and the list changes with them. Shown 10 times faster.</td>
   </tr>
 </table>
 
